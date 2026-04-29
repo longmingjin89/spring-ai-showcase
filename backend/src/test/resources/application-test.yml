@@ -1,0 +1,10 @@
+openai:
+  api-key: sk-test-key
+  model: gpt-4o
+
+jwt:
+  secret: test-secret-key-for-unit-tests
+
+spring:
+  jpa:
+    open-in-view: false

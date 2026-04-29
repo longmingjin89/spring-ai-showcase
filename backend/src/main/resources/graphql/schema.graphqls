@@ -1,0 +1,35 @@
+type Query {
+    requests(domain: String, limit: Int): [Request!]!
+    request(id: ID!): Request
+    systemHealth: SystemHealth!
+}
+
+type Request {
+    id: ID!
+    correlationId: String!
+    domain: String!
+    userId: String!
+    status: String!
+    aiExplanation: String
+    aiProvider: String
+    aiTokens: Int
+    aiCostUsd: Float
+    processingMs: Int
+    cacheHit: Boolean
+    createdAt: String
+}
+
+type SystemHealth {
+    totalRequests: Int!
+    completedRequests: Int!
+    avgProcessingMs: Float!
+    totalAiCost: Float!
+    totalAiTokens: Int!
+    domainBreakdown: [DomainStat!]!
+}
+
+type DomainStat {
+    domain: String!
+    count: Int!
+    avgMs: Float!
+}
